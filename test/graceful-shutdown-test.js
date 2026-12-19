@@ -12,12 +12,16 @@ test('Graceful Shutdown', function (t) {
     job.running = 1;
     schedule.gracefulShutdown().then(function() {
       test.ok(true);
+    }).catch(function(err) {
+      test.fail(err);
     });
 
     job.running = 0;
     schedule.gracefulShutdown().then(function() {
       test.ok(true);
       test.end();
+    }).catch(function(err) {
+      test.fail(err);
     });
   });
 });
