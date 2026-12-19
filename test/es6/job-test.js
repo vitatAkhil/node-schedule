@@ -7,8 +7,8 @@ module.exports = function(schedule) {
       test.plan(1);
 
       const job = new schedule.Job(function* () {
-        yield;
         test.ok(true);
+        yield;
       });
 
       job.runOnDate(new Date(Date.now() + 3000));
@@ -21,8 +21,8 @@ module.exports = function(schedule) {
       test.plan(1);
 
       const job = new schedule.Job('name of job', function* () {
-        yield;
         test.ok(this.name === 'name of job');
+        yield;
       });
 
       job.runOnDate(new Date(Date.now() + 3000));
