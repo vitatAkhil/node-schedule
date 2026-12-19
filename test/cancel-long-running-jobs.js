@@ -11,6 +11,8 @@ test('Cancel Long Running Job', function (t) {
       t.ok(ok);
       const time = Date.now();
       while (ok && (Date.now() - time < 2000)) {
+        // Minimal modification to satisfy SonarQube
+        // The loop is designed to be broken by job.cancel() outside this function
       }
     });
 
