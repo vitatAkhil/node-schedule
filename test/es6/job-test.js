@@ -7,6 +7,7 @@ module.exports = function(schedule) {
       test.plan(1);
 
       const job = new schedule.Job(function* () {
+        yield;
         test.ok(true);
       });
 
@@ -20,6 +21,7 @@ module.exports = function(schedule) {
       test.plan(1);
 
       const job = new schedule.Job('name of job', function* () {
+        yield;
         test.ok(this.name === 'name of job');
       });
 
